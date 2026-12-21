@@ -1,4 +1,3 @@
-
 package com.lunarcana.lunarcana.dto;
 
 import jakarta.validation.constraints.AssertTrue;
@@ -22,7 +21,6 @@ public class UserDTO {
     @Size(min = 8, message = "Password must be at least 8 characters")
     private String password;
 
-    // KVKK aydınlatma metni okunmadan kayıt olunamaz
     @AssertTrue(message = "You must read and accept the KVKK Privacy Notice")
     private boolean kvkkAccepted;
 

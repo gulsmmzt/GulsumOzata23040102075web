@@ -35,11 +35,9 @@ export default function ReadingDraw() {
   const [animatingCard, setAnimatingCard] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
-  // 2. aşama: kartların yorumlanması
   const [readingText, setReadingText] = useState('');
   const [readingLoading, setReadingLoading] = useState(false);
   const [readingError, setReadingError] = useState('');
-  // Ücretin asıl kaynağı backend'dir (TarotReadingService); burada sadece gösteriliyor
   const SPREAD_COSTS = { single: 5, three: 12, seven: 25, celtic: 40 };
   const readingCost = SPREAD_COSTS[spread.id] ?? spread.coins ?? 0;
 
@@ -75,8 +73,6 @@ export default function ReadingDraw() {
     setPickedIndices([]);
   };
 
-  // Seçilen kartları Tomy'ye (Gemini) yorumlatır, okumayı backend'e kaydeder.
-  // Coin, backend'de okuma kaydedilirken cüzdandan düşülür.
   const handleRevealReading = async () => {
     if (readingLoading || readingText) return;
 
@@ -89,7 +85,6 @@ export default function ReadingDraw() {
     setReadingLoading(true);
 
     try {
-      // Önce bakiye yeterli mi bakıyoruz (AI çağrısını boşuna yapmamak için)
       const wallet = await getWallet();
       if (wallet.balance < readingCost) {
         setReadingError(

@@ -6,10 +6,6 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
-/**
- * Tamamlanan fal okumasını kaydetme isteği.
- * Ücreti frontend göndermez; backend açılım türüne (spreadId) göre kendisi belirler.
- */
 public class ReadingRequestDTO {
 
     @NotBlank(message = "Spread type cannot be empty")

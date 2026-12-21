@@ -65,8 +65,6 @@ export default function Navbar() {
     setAuthModalOpen(true);
   };
 
-  // Giriş / kayıt artık backend'e gidiyor.
-  // Rolü kullanıcı seçmiyor: backend token ile birlikte gerçek rolü (USER / ADMIN) döndürüyor.
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     setAuthError('');

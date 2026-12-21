@@ -18,7 +18,6 @@ import java.util.Map;
 @Service
 public class TarotReadingService {
 
-    /** Açılım türleri: ad ve coin ücreti backend'de tanımlı (kullanıcı değiştiremez) */
     private record Spread(String name, int cost, int cardCount) {
     }
 
@@ -40,7 +39,6 @@ public class TarotReadingService {
         this.walletService = walletService;
     }
 
-    /** Okumayı kaydeder ve ücretini cüzdandan düşer (ikisi birlikte ya olur ya olmaz) */
     @Transactional
     public ReadingResponseDTO saveReading(Long userId, ReadingRequestDTO request) {
         Spread spread = SPREADS.get(request.getSpreadId());
@@ -76,7 +74,6 @@ public class TarotReadingService {
                 .toList();
     }
 
-    /** Hesap silinirken kişisel fal kayıtları da silinir (KVKK) */
     @Transactional
     public void deleteReadingsForUser(Long userId) {
         readingRepository.deleteAll(readingRepository.findByUserIdOrderByCreatedAtDesc(userId));

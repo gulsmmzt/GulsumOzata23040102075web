@@ -34,7 +34,6 @@ export default function ReadingPrepare() {
   const [aiConsent, setAiConsent] = useState(false);
   const isLoggedIn = Boolean(getSession()?.token);
 
-  // Giriş yapılmışsa formu hesap bilgileriyle doldur (GET /api/account/profile)
   useEffect(() => {
     if (!isLoggedIn) return;
     getProfile()

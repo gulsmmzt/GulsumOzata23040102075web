@@ -1,4 +1,3 @@
-
 package com.lunarcana.lunarcana.entity;
 
 import jakarta.persistence.*;
@@ -25,7 +24,6 @@ public class TarotReading {
     @Column(name = "ai_interpretation", columnDefinition = "TEXT")
     private String aiInterpretation;
 
-    // Çekilen kartlar, her satırda "Pozisyon: Kart adı"
     @Column(columnDefinition = "TEXT")
     private String cards;
 

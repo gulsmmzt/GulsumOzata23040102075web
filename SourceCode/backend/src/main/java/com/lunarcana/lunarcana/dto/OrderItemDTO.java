@@ -2,7 +2,6 @@ package com.lunarcana.lunarcana.dto;
 
 import java.math.BigDecimal;
 
-/** Geçmiş sayfasında siparişin içindeki tek bir satır */
 public class OrderItemDTO {
 
     private Long productId;

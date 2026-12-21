@@ -3,7 +3,6 @@ package com.lunarcana.lunarcana.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/** Şifre değiştirme isteği */
 public class PasswordChangeDTO {
 
     @NotBlank(message = "Current password cannot be empty")

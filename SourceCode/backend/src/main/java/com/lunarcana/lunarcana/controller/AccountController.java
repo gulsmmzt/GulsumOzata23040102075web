@@ -22,20 +22,17 @@ public class AccountController {
         this.accountService = accountService;
     }
 
-    // GET /api/account/profile
     @GetMapping("/profile")
     public ProfileDTO profile(@AuthenticationPrincipal AuthUser user) {
         return accountService.getProfile(user.id());
     }
 
-    // PUT /api/account/profile
     @PutMapping("/profile")
     public ProfileDTO updateProfile(@AuthenticationPrincipal AuthUser user,
                                     @Valid @RequestBody ProfileUpdateDTO dto) {
         return accountService.updateProfile(user.id(), dto);
     }
 
-    // PUT /api/account/password
     @PutMapping("/password")
     public ResponseEntity<Void> changePassword(@AuthenticationPrincipal AuthUser user,
                                                @Valid @RequestBody PasswordChangeDTO dto) {
@@ -43,7 +40,6 @@ public class AccountController {
         return ResponseEntity.noContent().build();
     }
 
-    // POST /api/account/delete  { "password": "..." } -> KVKK silme hakkı
     @PostMapping("/delete")
     public ResponseEntity<Void> deleteAccount(@AuthenticationPrincipal AuthUser user,
                                               @RequestBody Map<String, String> body) {

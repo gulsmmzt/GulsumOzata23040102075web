@@ -10,7 +10,6 @@ export default function MyWallet() {
   const [transactions, setTransactions] = useState([]);
   const [notice, setNotice] = useState('');
 
-  // Bakiye ve hareketler backend'den geliyor: GET /api/wallet
   useEffect(() => {
     if (!getSession()?.token) {
       setNotice('Log in to see your Moon Coin wallet.');

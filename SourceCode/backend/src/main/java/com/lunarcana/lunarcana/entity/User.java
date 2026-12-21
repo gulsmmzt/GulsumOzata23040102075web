@@ -24,7 +24,6 @@ public class User {
     @Column(nullable = false, length = 20)
     private String role = "USER";
 
-    // ---- Profil bilgileri (isteğe bağlı) ----
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
@@ -40,7 +39,6 @@ public class User {
     @Column(length = 20)
     private String zodiac;
 
-    // KVKK aydınlatma metninin onaylandığı an (ispat için saklanır)
     @Column(name = "kvkk_accepted_at")
     private LocalDateTime kvkkAcceptedAt;
 

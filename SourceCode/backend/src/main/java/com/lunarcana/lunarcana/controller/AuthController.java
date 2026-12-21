@@ -21,19 +21,16 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // POST /api/auth/register -> yeni üye (rolü her zaman USER)
     @PostMapping("/register")
     public ResponseEntity<AuthResponseDTO> register(@Valid @RequestBody UserDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(dto));
     }
 
-    // POST /api/auth/login -> e-posta + şifre doğruysa token döner
     @PostMapping("/login")
     public AuthResponseDTO login(@Valid @RequestBody LoginDTO dto) {
         return authService.login(dto);
     }
 
-    // GET /api/auth/me -> token sahibi kullanıcının bilgileri (giriş gerekli)
     @GetMapping("/me")
     public AuthResponseDTO me(@AuthenticationPrincipal AuthUser user) {
         return authService.getCurrentUser(user.id());

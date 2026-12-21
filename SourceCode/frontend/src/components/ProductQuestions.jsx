@@ -18,10 +18,6 @@ import CloseIcon from '@mui/icons-material/Close';
 import lunarTheme from '../theme';
 import { askQuestion, getProductQuestions, getSession } from '../services/api';
 
-/**
- * Bir ürünün soru-cevap penceresi.
- * Herkes soruları ve cevapları görebilir; soru sormak için giriş gerekir.
- */
 export default function ProductQuestions({ product, onClose }) {
   const [questions, setQuestions] = useState([]);
   const [text, setText] = useState('');
@@ -38,7 +34,6 @@ export default function ProductQuestions({ product, onClose }) {
 
   useEffect(() => {
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id]);
 
   const handleSubmit = async (e) => {

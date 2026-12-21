@@ -25,7 +25,6 @@ const EMPTY_PROFILE = {
   kvkkAcceptedAt: null
 };
 
-// Backend'den gelen profili sayfanın kullandığı biçime çevirir
 function mapProfile(p) {
   return {
     fullName: p.username,
@@ -72,7 +71,6 @@ export default function Account() {
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteError, setDeleteError] = useState('');
 
-  // Profil ve bakiye backend'den: GET /api/account/profile ve GET /api/wallet
   useEffect(() => {
     if (!isLoggedIn) return;
     getProfile()

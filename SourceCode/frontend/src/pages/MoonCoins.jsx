@@ -54,7 +54,6 @@ function validatePaymentForm({ cardHolder, cardNumber, expiry, cvv }) {
 export default function MoonCoins() {
   const [selectedId, setSelectedId] = useState(null);
 
-  // Paketler artık backend'den (GET /api/products) geliyor
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -62,7 +61,6 @@ export default function MoonCoins() {
   const loadProducts = () =>
     getProducts()
       .then((data) => {
-        // Backend alan adlarını sayfanın kullandığı adlara çeviriyoruz
         setProducts(
           data.map((p) => ({
             id: p.id,
@@ -82,7 +80,6 @@ export default function MoonCoins() {
   }, []);
   const [cart, setCart] = useState(() => {
     try {
-      // Eski sürümden kalan (id'si metin olan) sepet ürünlerini atıyoruz
       return JSON.parse(localStorage.getItem('lunarcana_cart') || '[]').filter(
         (item) => typeof item.id === 'number'
       );
@@ -142,12 +139,10 @@ export default function MoonCoins() {
     );
   };
 
-  // Ödeme artık backend'e gidiyor: POST /api/orders
   const handleCompletePayment = async (e) => {
     e.preventDefault();
     if (cart.length === 0) return;
 
-    // Satın alma için giriş yapmış olmak gerekiyor (siparişi hesaba kaydediyoruz)
     if (!getSession()?.token) {
       setFormError('Please log in to complete your purchase.');
       return;
@@ -169,12 +164,10 @@ export default function MoonCoins() {
     setPaying(true);
 
     try {
-      // Backend'e sadece ürün id + adet gidiyor; fiyatı backend kendisi hesaplıyor
       await checkout(
         cart.map((item) => ({ productId: item.id, quantity: item.quantity }))
       );
 
-      // Coinler backend'de cüzdana eklendi (WalletService.credit)
       setCart([]);
       setShowCheckoutForm(false);
       setPaymentDone(true);
@@ -182,7 +175,7 @@ export default function MoonCoins() {
       setCardNumber('');
       setExpiry('');
       setCvv('');
-      loadProducts(); // stoklar azaldı, listeyi yenile
+      loadProducts();
     } catch (err) {
       setFormError(err.message);
     } finally {

@@ -37,7 +37,6 @@ export default function Admin() {
   const [tab, setTab] = useState(0);
   const [unansweredCount, setUnansweredCount] = useState(0);
 
-  // Admin değilse sayfayı gösterme (asıl koruma backend'de: API 403 döner)
   if (session?.role !== 'admin') {
     return (
       <main className="admin-page">
@@ -95,7 +94,6 @@ export default function Admin() {
   );
 }
 
-/* ---------- Sekme 1: Ürün ekleme ---------- */
 function AddProductTab() {
   const [form, setForm] = useState(EMPTY_PRODUCT);
   const [status, setStatus] = useState({ type: '', text: '' });
@@ -153,7 +151,6 @@ function AddProductTab() {
   );
 }
 
-/* ---------- Sekme 2: Stok güncelleme ---------- */
 function StockTab() {
   const [products, setProducts] = useState([]);
   const [drafts, setDrafts] = useState({});
@@ -221,7 +218,6 @@ function StockTab() {
   );
 }
 
-/* ---------- Sekme 3: Kullanıcı mesajlarına cevap ---------- */
 function MessagesTab({ onCountChange }) {
   const [questions, setQuestions] = useState([]);
   const [onlyUnanswered, setOnlyUnanswered] = useState(true);
@@ -239,7 +235,6 @@ function MessagesTab({ onCountChange }) {
 
   useEffect(() => {
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onlyUnanswered]);
 
   const send = async (question) => {

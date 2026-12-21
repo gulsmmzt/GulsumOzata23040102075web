@@ -48,7 +48,6 @@ public class ProductService {
         return toDTO(productRepository.save(product));
     }
 
-    // Ortak yardımcı: ürün yoksa 404 fırlatır
     public Product findProduct(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + id));

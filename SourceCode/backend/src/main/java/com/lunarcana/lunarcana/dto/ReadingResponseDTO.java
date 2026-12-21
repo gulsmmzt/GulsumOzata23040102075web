@@ -3,7 +3,6 @@ package com.lunarcana.lunarcana.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Geçmiş sayfasında gösterilen kayıtlı fal okuması */
 public record ReadingResponseDTO(
         Long id,
         String spreadName,

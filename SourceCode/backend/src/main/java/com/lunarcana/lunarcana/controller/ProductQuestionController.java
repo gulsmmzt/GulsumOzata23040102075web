@@ -21,13 +21,11 @@ public class ProductQuestionController {
         this.questionService = questionService;
     }
 
-    // GET /api/products/2/questions -> herkes görebilir
     @GetMapping("/api/products/{productId}/questions")
     public List<ProductQuestionDTO> getQuestions(@PathVariable Long productId) {
         return questionService.getQuestionsForProduct(productId);
     }
 
-    // POST /api/products/2/questions -> giriş yapmış kullanıcı soru sorar
     @PostMapping("/api/products/{productId}/questions")
     public ResponseEntity<ProductQuestionDTO> ask(@AuthenticationPrincipal AuthUser user,
                                                   @PathVariable Long productId,
@@ -36,13 +34,11 @@ public class ProductQuestionController {
                 .body(questionService.askQuestion(user.id(), productId, request.getText()));
     }
 
-    // GET /api/admin/questions?unanswered=true -> sadece admin
     @GetMapping("/api/admin/questions")
     public List<ProductQuestionDTO> allQuestions(@RequestParam(defaultValue = "false") boolean unanswered) {
         return questionService.getAllQuestions(unanswered);
     }
 
-    // PUT /api/admin/questions/5/answer -> sadece admin cevap verir
     @PutMapping("/api/admin/questions/{questionId}/answer")
     public ProductQuestionDTO answer(@AuthenticationPrincipal AuthUser admin,
                                      @PathVariable Long questionId,

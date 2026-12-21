@@ -427,7 +427,6 @@
     height: 78px;
   }
 }
-/* ---- 2. aşama: Tomy'nin yorumu ---- */
 .reveal-ready-btn:not(:disabled) {
   cursor: pointer;
 }

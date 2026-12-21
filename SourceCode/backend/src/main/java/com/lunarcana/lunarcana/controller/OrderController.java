@@ -22,15 +22,12 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    // POST /api/orders -> sepeti satın al (giriş gerekli)
     @PostMapping
     public ResponseEntity<OrderDTO> checkout(@AuthenticationPrincipal AuthUser user,
                                              @Valid @RequestBody CheckoutRequestDTO request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(orderService.checkout(user.id(), request));
     }
 
-    // GET /api/orders/my -> giriş yapan kullanıcının geçmiş siparişleri
-    // Kullanıcı id'si URL'den değil token'dan alınır: kimse başkasının geçmişini göremez
     @GetMapping("/my")
     public List<OrderDTO> myOrders(@AuthenticationPrincipal AuthUser user) {
         return orderService.getOrdersForUser(user.id());

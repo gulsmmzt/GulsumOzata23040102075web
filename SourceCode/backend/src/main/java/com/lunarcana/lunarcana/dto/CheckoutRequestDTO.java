@@ -7,12 +7,6 @@ import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
-/**
- * Sepetten gelen satın alma isteği:
- * { "items": [ { "productId": 2, "quantity": 1 }, ... ] }
- * Fiyatı frontend göndermez; fiyat backend'de veritabanından okunur
- * (böylece kullanıcı tarayıcıda fiyatı değiştirip ucuza alamaz).
- */
 public class CheckoutRequestDTO {
 
     @NotEmpty(message = "Cart cannot be empty")

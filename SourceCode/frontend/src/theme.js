@@ -1,6 +1,5 @@
 import { createTheme } from '@mui/material/styles';
 
-// Material UI bileşenlerinin Lunarcana renkleriyle görünmesi için ortak tema
 const lunarTheme = createTheme({
   palette: {
     mode: 'dark',

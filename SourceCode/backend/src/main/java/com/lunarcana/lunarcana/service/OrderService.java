@@ -41,11 +41,6 @@ public class OrderService {
         this.walletService = walletService;
     }
 
-    /**
-     * Sepeti satın alır.
-     * @Transactional: adımlardan biri hata verirse (örn. stok yetmezse)
-     * yapılan her şey geri alınır; yarım sipariş veya yanlış stok oluşmaz.
-     */
     @Transactional
     public OrderDTO checkout(Long userId, CheckoutRequestDTO request) {
         User user = userRepository.findById(userId)
@@ -63,20 +58,17 @@ public class OrderService {
                         + " (only " + product.getStock() + " left).");
             }
 
-            // Stoktan düş
             product.setStock(product.getStock() - line.getQuantity());
 
             OrderItem item = new OrderItem();
             item.setProduct(product);
             item.setQuantity(line.getQuantity());
-            item.setUnitPrice(product.getPrice()); // o anki fiyatı sabitle
+            item.setUnitPrice(product.getPrice());
             items.add(item);
 
             total = total.add(product.getPrice().multiply(BigDecimal.valueOf(line.getQuantity())));
         }
 
-        // Cüzdan, sipariş kaydedilmeden önce oluşturulur
-        // (aksi halde yeni sipariş "eski sipariş" sayılıp iki kez eklenirdi)
         walletService.getOrCreateWallet(userId);
 
         Order order = new Order();
@@ -91,12 +83,10 @@ public class OrderService {
         }
 
         OrderDTO dto = toDTO(saved);
-        // Satın alınan coinleri cüzdana ekle
         walletService.credit(userId, dto.getTotalCoins(), "PURCHASE", "Order #" + saved.getId());
         return dto;
     }
 
-    /** Kullanıcının kendi siparişleri, en yeni en üstte */
     @Transactional(readOnly = true)
     public List<OrderDTO> getOrdersForUser(Long userId) {
         return orderRepository.findByUserIdOrderByCreatedAtDesc(userId)

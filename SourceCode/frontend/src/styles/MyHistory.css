@@ -294,7 +294,6 @@
     grid-template-columns: 1fr;
   }
 }
-/* Sipariş içeriği (backend'den gelen ürün satırları) */
 .history-order-items {
   list-style: none;
   padding: 0;
@@ -311,7 +310,6 @@
   border-bottom: 1px dashed rgba(230, 190, 106, 0.2);
 }
 
-/* Okuma penceresi: uzun yorumlar için kaydırılabilir */
 .reading-modal-box {
   max-width: 680px;
   max-height: 85vh;

@@ -8,9 +8,6 @@
   align-items: flex-end;
 }
 
-/* =========================================
-   AI SOHBET PENCERESİ (LUNARCANA ORACLE)
-========================================= */
 .cat-oracle-window {
   width: 310px;
   height: 370px;
@@ -169,9 +166,6 @@
   cursor: default;
 }
 
-/* =========================================
-   KEDİ MASKOTU & ANİMASYONLAR
-========================================= */
 .cat-mascot {
   position: relative;
   display: flex;

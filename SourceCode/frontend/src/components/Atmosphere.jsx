@@ -34,13 +34,10 @@ export default function Atmosphere() {
 
       <div className="galaxy-base" />
 
-      {/* Merkez kozmik hale ve derinlik ışığı */}
       <div className="cosmic-core-glow" />
 
-      {/* Hafif altın ışık huzmeleri */}
       <div className="cosmic-rays" />
 
-      {/* 3D VOLUMETRIC COSMIC CLOUDS */}
       <div className="volumetric-clouds">
         <div className="cloud cloud-distant" />
         <div className="cloud cloud-left" />
@@ -50,7 +47,6 @@ export default function Atmosphere() {
         <div className="cloud cloud-mist" />
       </div>
 
-      {/* Original nebula background */}
       <div className="nebula-layer">
         <div className="nebula nebula-gold" />
         <div className="nebula nebula-plum" />
@@ -66,7 +62,6 @@ export default function Atmosphere() {
         <div className="texture texture-three" />
       </div>
 
-      {/* Volumetric moving clouds */}
       <div className="volumetric-clouds">
         <div className="cloud cloud-back" />
         <div className="cloud cloud-left" />
@@ -76,7 +71,6 @@ export default function Atmosphere() {
         <div className="cloud cloud-violet" />
       </div>
 
-      {/* Celestial orbital rings & side crescents */}
       <div className="celestial-orbits">
         <div className="orbit-ring inner" />
         <div className="orbit-ring outer">
@@ -85,7 +79,6 @@ export default function Atmosphere() {
         </div>
       </div>
 
-      {/* Constellations & Golden galaxy filaments */}
       <div className="gold-filaments">
         <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
           <defs>
@@ -97,7 +90,6 @@ export default function Atmosphere() {
             </linearGradient>
           </defs>
 
-          {/* Akıcı altın iplikler */}
           <g stroke="url(#goldLine)" fill="none" strokeWidth="1.1">
             <path d="M-40 180 C120 70 190 120 270 210 S390 340 500 230 S640 90 750 150" />
             <path d="M-30 195 C130 85 200 135 280 225 S400 355 510 245 S650 105 760 165" />
@@ -107,9 +99,7 @@ export default function Atmosphere() {
             <path d="M1160 690 C1250 610 1320 620 1390 690 S1510 760 1640 680" />
           </g>
 
-          {/* Sol Üst ve Sol Alt Takımyıldızlar */}
           <g stroke="#e3c17b" fill="#f3dca8" strokeWidth="0.6" opacity="0.45">
-            {/* Sol Üst Takımyıldız */}
             <polyline fill="none" points="290,140 345,165 415,155 435,205 365,215 345,165" />
             <circle cx="290" cy="140" r="2" />
             <circle cx="345" cy="165" r="2.5" />
@@ -117,7 +107,6 @@ export default function Atmosphere() {
             <circle cx="435" cy="205" r="2.2" />
             <circle cx="365" cy="215" r="1.8" />
 
-            {/* Sol Alt Takımyıldız */}
             <polyline fill="none" points="95,740 165,715 195,775 145,845 95,740" />
             <circle cx="95" cy="740" r="2" />
             <circle cx="165" cy="715" r="2.5" />
@@ -127,7 +116,6 @@ export default function Atmosphere() {
         </svg>
       </div>
 
-      {/* Gold particles */}
       <div className="gold-particles">
         {particles.map((particle) => (
           <span
@@ -143,7 +131,6 @@ export default function Atmosphere() {
         ))}
       </div>
 
-      {/* Small stars */}
       <div className="space-stars">
         {stars.map((star) => (
           <span
@@ -161,7 +148,6 @@ export default function Atmosphere() {
         ))}
       </div>
 
-      {/* Four-point stars */}
       <div className="bright-stars">
         {brightStars.map((star) => (
           <span

@@ -259,7 +259,6 @@
     grid-template-columns: 1fr;
   }
 }
-/* KVKK açık rıza kutusu */
 .prepare-consent {
   display: flex;
   align-items: flex-start;

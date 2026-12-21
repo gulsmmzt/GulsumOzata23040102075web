@@ -1,9 +1,5 @@
 package com.lunarcana.lunarcana.dto;
 
-/**
- * Giriş / kayıt sonrası frontend'e dönen cevap.
- * Şifre ASLA bu cevapta yer almaz.
- */
 public class AuthResponseDTO {
 
     private String token;

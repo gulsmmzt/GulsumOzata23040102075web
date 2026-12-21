@@ -1,9 +1,6 @@
-// Backend ile konuşan tüm istekler bu dosyada toplanır.
-// Böylece adres değişirse sadece burayı düzeltmek yeterli olur.
 const API_BASE = 'http://localhost:8080/api';
 const SESSION_KEY = 'lunarcana_session';
 
-// ---- Oturum (token) yönetimi ----
 export function getSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
@@ -13,7 +10,6 @@ export function getSession() {
 }
 
 export function saveSession(authResponse) {
-  // Backend'in döndüğü cevabı sayfaların kullandığı biçime çeviriyoruz
   const session = {
     token: authResponse.token,
     id: authResponse.id,
@@ -25,7 +21,6 @@ export function saveSession(authResponse) {
   return session;
 }
 
-// Profil güncellenince oturumdaki ad/e-posta da güncellenir
 export function updateSessionInfo(changes) {
   const session = getSession();
   if (!session) return;
@@ -40,7 +35,6 @@ async function request(path, options = {}) {
   const session = getSession();
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
 
-  // Giriş yapılmışsa her isteğe token eklenir; backend kim olduğumuzu buradan anlar
   if (session?.token) {
     headers.Authorization = `Bearer ${session.token}`;
   }
@@ -49,12 +43,10 @@ async function request(path, options = {}) {
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   } catch {
-    // Sunucuya hiç ulaşılamadı (backend kapalı / internet yok)
     throw new Error('Cannot reach the Lunarcana server. Please make sure the backend is running.');
   }
 
   if (!response.ok) {
-    // Token süresi dolduysa / geçersizse oturumu kapat
     if (response.status === 401 && session?.token) {
       clearSession();
     }
@@ -65,11 +57,9 @@ async function request(path, options = {}) {
       if (body.message) {
         message = body.message;
       } else if (body.messages) {
-        // @Valid hataları: { messages: { password: "...", email: "..." } }
         message = Object.values(body.messages).join(' ');
       }
     } catch {
-      // cevap JSON değilse varsayılan mesaj kalır
     }
     throw new Error(message);
   }
@@ -77,7 +67,6 @@ async function request(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-// ---- Kimlik doğrulama ----
 export function login(email, password) {
   return request('/auth/login', {
     method: 'POST',
@@ -96,13 +85,10 @@ export function getMe() {
   return request('/auth/me');
 }
 
-// ---- Ürünler (Moon Coin paketleri) ----
 export function getProducts() {
   return request('/products');
 }
 
-// ---- Siparişler ----
-// items: [{ productId, quantity }]
 export function checkout(items) {
   return request('/orders', {
     method: 'POST',
@@ -114,7 +100,6 @@ export function getMyOrders() {
   return request('/orders/my');
 }
 
-// ---- Ürün soruları ----
 export function getProductQuestions(productId) {
   return request(`/products/${productId}/questions`);
 }
@@ -126,7 +111,6 @@ export function askQuestion(productId, text) {
   });
 }
 
-// ---- Admin ----
 export function createProduct(product) {
   return request('/products', {
     method: 'POST',
@@ -149,13 +133,10 @@ export function answerQuestion(questionId, text) {
   });
 }
 
-// ---- Cüzdan ----
 export function getWallet() {
   return request('/wallet');
 }
 
-// ---- Fal okumaları ----
-// reading: { spreadId, question, topic, cards: ["Past: The Fool", ...], interpretation }
 export function saveReading(reading) {
   return request('/readings', {
     method: 'POST',
@@ -167,7 +148,6 @@ export function getMyReadings() {
   return request('/readings/my');
 }
 
-// ---- Hesap ----
 export function getProfile() {
   return request('/account/profile');
 }

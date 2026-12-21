@@ -1,4 +1,3 @@
-/* Admin sayfası: arka plan animasyonunun üstünde görünmesi için z-index veriyoruz */
 .admin-page {
   min-height: 100vh;
   padding: 115px 6% 95px;

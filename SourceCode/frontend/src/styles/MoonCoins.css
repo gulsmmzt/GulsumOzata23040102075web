@@ -447,7 +447,6 @@
   color: #ffd0da;
   font-size: 0.98rem;
 }
-/* Stok bilgisi (backend'den gelen stock alanı) */
 .package-stock {
   font-size: 0.85rem;
   opacity: 0.75;
@@ -460,7 +459,6 @@
   cursor: not-allowed;
 }
 
-/* Soru-cevap butonu */
 .package-questions-btn {
   background: none;
   border: none;

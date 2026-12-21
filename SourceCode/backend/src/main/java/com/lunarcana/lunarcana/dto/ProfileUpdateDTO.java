@@ -7,7 +7,6 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
-/** Profil güncelleme isteği */
 public class ProfileUpdateDTO {
 
     @NotBlank(message = "Name cannot be empty")

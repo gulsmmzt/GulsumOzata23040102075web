@@ -37,9 +37,9 @@ public class AuthService {
         User user = new User();
         user.setUsername(dto.getUsername().trim());
         user.setEmail(email);
-        user.setPassword(passwordEncoder.encode(dto.getPassword())); // hash'lenmiş şifre
-        user.setRole("USER"); // kayıt olan herkes normal kullanıcıdır, admin olamaz
-        user.setKvkkAcceptedAt(java.time.LocalDateTime.now()); // onay zamanı kayıt altına alınır
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setRole("USER");
+        user.setKvkkAcceptedAt(java.time.LocalDateTime.now());
 
         return buildResponse(userRepository.save(user));
     }

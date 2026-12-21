@@ -13,15 +13,6 @@ import java.util.Base64;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * JWT (JSON Web Token) üretir ve doğrular.
- * Token üç parçadan oluşur:  header.payload.signature
- *  - header   : hangi algoritmayla imzalandığı (HS256)
- *  - payload  : kullanıcı bilgisi (id, email, rol) ve son kullanma zamanı
- *  - signature: header+payload'ın gizli anahtarla HMAC-SHA256 imzası
- * İmza sadece sunucudaki gizli anahtarla üretilebildiği için,
- * kullanıcı token'daki rolü "ADMIN" yapmaya çalışırsa imza tutmaz ve token reddedilir.
- */
 @Service
 public class JwtService {
 
@@ -50,7 +41,6 @@ public class JwtService {
         return unsigned + "." + sign(unsigned);
     }
 
-    /** Token geçerliyse içindeki kullanıcıyı, değilse null döner. */
     public AuthUser validateToken(String token) {
         try {
             String[] parts = token.split("\\.");
@@ -58,7 +48,6 @@ public class JwtService {
                 return null;
             }
 
-            // 1) İmza kontrolü: içerik değiştirilmiş mi?
             String expected = sign(parts[0] + "." + parts[1]);
             if (!MessageDigest.isEqual(
                     expected.getBytes(StandardCharsets.UTF_8),
@@ -66,7 +55,6 @@ public class JwtService {
                 return null;
             }
 
-            // 2) Süre kontrolü: token'ın süresi dolmuş mu?
             String payload = new String(DECODER.decode(parts[1]), StandardCharsets.UTF_8);
             long exp = Long.parseLong(find(payload, "\"exp\":(\\d+)"));
             if (Instant.now().getEpochSecond() > exp) {

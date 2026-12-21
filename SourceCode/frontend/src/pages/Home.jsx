@@ -6,7 +6,6 @@ function Home() {
 
   return (
     <main className="home-page">
-      {/* Merkezdeki Altın Kedi & Hilal Logosu */}
       <div className="home-logo-wrap">
         <div className="home-logo-glow" />
         <img
@@ -16,7 +15,6 @@ function Home() {
         />
       </div>
 
-      {/* Ana Başlık ve Karşılama */}
       <span className="home-eyebrow">CELESTIAL TAROT & DIVINATION</span>
       <h1>LUNARCANA</h1>
 
@@ -30,7 +28,6 @@ function Home() {
         Welcome to Lunarcana. Your mystical journey begins here.
       </p>
 
-      {/* Ana Aksiyon Butonları */}
       <div className="home-actions">
         <button
           type="button"
@@ -48,7 +45,6 @@ function Home() {
         </button>
       </div>
 
-      {/* Senin Mevcut Discover Section Bloğun */}
       <section className="home-sections">
         <h2>Discover Your Destiny</h2>
         <p>Explore the magic of tarot and the universe.</p>

@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom';
 import '../styles/Privacy.css';
 
-/**
- * KVKK (6698 sayılı Kişisel Verilerin Korunması Kanunu) md. 10 kapsamında aydınlatma metni.
- * Not: Bu metin ders projesi için hazırlanmış bir şablondur.
- */
 export default function Privacy() {
   return (
     <div className="privacy-page">

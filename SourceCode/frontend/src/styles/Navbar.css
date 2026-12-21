@@ -409,7 +409,6 @@
     grid-template-columns: 1fr;
   }
 }
-/* ---- Backend'e bağlı giriş formu ---- */
 .auth-error {
   margin: 4px 0 0;
   padding: 8px 12px;

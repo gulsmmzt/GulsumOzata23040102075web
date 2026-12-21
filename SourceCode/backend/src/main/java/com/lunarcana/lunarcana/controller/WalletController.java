@@ -18,7 +18,6 @@ public class WalletController {
         this.walletService = walletService;
     }
 
-    // GET /api/wallet -> bakiye + coin hareketleri (giriş gerekli)
     @GetMapping
     public WalletDTO myWallet(@AuthenticationPrincipal AuthUser user) {
         return walletService.getWallet(user.id());

@@ -12,7 +12,6 @@ export default function MyHistory() {
   const [purchaseNotice, setPurchaseNotice] = useState('');
 
   useEffect(() => {
-    // Satın almalar ve fal okumaları backend'den geliyor
     if (getSession()?.token) {
       getMyOrders()
         .then((orders) => setPurchaseHistory(orders))
@@ -70,7 +69,6 @@ export default function MyHistory() {
     }))
   ];
 
-  // En yeni kayıt en üstte
   combinedItems.sort((a, b) => (b.sortTime || Date.parse(b.date) || 0) - (a.sortTime || Date.parse(a.date) || 0));
 
   const filteredItems = combinedItems.filter((entry) => {

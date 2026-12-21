@@ -22,14 +22,12 @@ public class TarotReadingController {
         this.readingService = readingService;
     }
 
-    // POST /api/readings -> okumayı kaydet, ücreti cüzdandan düş
     @PostMapping
     public ResponseEntity<ReadingResponseDTO> save(@AuthenticationPrincipal AuthUser user,
                                                    @Valid @RequestBody ReadingRequestDTO request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(readingService.saveReading(user.id(), request));
     }
 
-    // GET /api/readings/my -> kullanıcının geçmiş okumaları
     @GetMapping("/my")
     public List<ReadingResponseDTO> myReadings(@AuthenticationPrincipal AuthUser user) {
         return readingService.getReadingsForUser(user.id());

@@ -56,7 +56,6 @@ public class AccountService {
     @Transactional
     public void changePassword(Long userId, PasswordChangeDTO dto) {
         User user = findUser(userId);
-        // 401 değil 400 dönüyoruz: yanlış şifre girmek oturumu kapatmamalı
         if (!passwordEncoder.matches(dto.getCurrentPassword(), user.getPassword())) {
             throw new BadRequestException("Current password is incorrect.");
         }
@@ -64,12 +63,6 @@ public class AccountService {
         userRepository.save(user);
     }
 
-    /**
-     * KVKK md. 7 – Kişisel verilerin silinmesi / anonim hale getirilmesi.
-     * Fal kayıtları (doğum bilgileri, sorular) tamamen silinir.
-     * Sipariş ve coin hareketleri yasal saklama yükümlülüğü nedeniyle tutulur,
-     * ancak kişiyle bağı koparılır (ad, e-posta ve profil bilgileri anonimleştirilir).
-     */
     @Transactional
     public void deleteAccount(Long userId, String password) {
         User user = findUser(userId);
@@ -83,8 +76,6 @@ public class AccountService {
 
         readingService.deleteReadingsForUser(userId);
 
-        // Hesap artık kullanılamaz: e-posta değişti, şifre kimsenin bilmediği rastgele bir değer.
-        // (Rol USER kalır; veritabanındaki rol kısıtlarıyla çakışmaması için)
         user.setUsername("Deleted User #" + user.getId());
         user.setEmail("deleted-" + user.getId() + "@lunarcana.invalid");
         user.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));

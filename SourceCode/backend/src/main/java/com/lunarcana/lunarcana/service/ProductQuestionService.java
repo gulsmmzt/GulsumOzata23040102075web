@@ -28,17 +28,15 @@ public class ProductQuestionService {
         this.productService = productService;
     }
 
-    /** Ürün sayfasında herkese görünen soru-cevap listesi */
     @Transactional(readOnly = true)
     public List<ProductQuestionDTO> getQuestionsForProduct(Long productId) {
-        productService.findProduct(productId); // ürün yoksa 404
+        productService.findProduct(productId);
         return questionRepository.findByProductIdOrderByCreatedAtDesc(productId)
                 .stream()
                 .map(this::toDTO)
                 .toList();
     }
 
-    /** Giriş yapmış kullanıcı bir ürün hakkında soru sorar */
     @Transactional
     public ProductQuestionDTO askQuestion(Long userId, Long productId, String text) {
         User user = findUser(userId);
@@ -52,7 +50,6 @@ public class ProductQuestionService {
         return toDTO(questionRepository.save(question));
     }
 
-    /** Admin paneli: tüm sorular veya sadece cevap bekleyenler */
     @Transactional(readOnly = true)
     public List<ProductQuestionDTO> getAllQuestions(boolean onlyUnanswered) {
         List<ProductQuestion> list = onlyUnanswered
@@ -61,7 +58,6 @@ public class ProductQuestionService {
         return list.stream().map(this::toDTO).toList();
     }
 
-    /** Admin bir soruyu cevaplar (veya cevabını günceller) */
     @Transactional
     public ProductQuestionDTO answerQuestion(Long adminId, Long questionId, String answer) {
         ProductQuestion question = questionRepository.findById(questionId)

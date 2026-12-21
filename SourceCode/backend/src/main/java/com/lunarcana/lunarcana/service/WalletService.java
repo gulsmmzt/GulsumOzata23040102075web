@@ -15,11 +15,6 @@ import com.lunarcana.lunarcana.repository.WalletTransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Moon Coin cüzdanı.
- * Bakiye sadece burada değişir; her değişiklik bir WalletTransaction kaydı bırakır
- * (böylece bakiye her zaman hareketlerle açıklanabilir).
- */
 @Service
 public class WalletService {
 
@@ -52,7 +47,6 @@ public class WalletService {
         return new WalletDTO(wallet.getBalance(), transactions);
     }
 
-    /** Bakiyeye coin ekler (örn. paket satın alındığında) */
     @Transactional
     public void credit(Long userId, int amount, String type, String description) {
         Wallet wallet = getOrCreateWallet(userId);
@@ -61,7 +55,6 @@ public class WalletService {
         record(wallet, amount, type, description);
     }
 
-    /** Bakiyeden coin düşer; yetmezse 400 hatası fırlatır */
     @Transactional
     public void debit(Long userId, int amount, String type, String description) {
         Wallet wallet = getOrCreateWallet(userId);
@@ -74,10 +67,6 @@ public class WalletService {
         record(wallet, -amount, type, description);
     }
 
-    /**
-     * Kullanıcının cüzdanı yoksa oluşturur.
-     * Cüzdan sistemi eklenmeden önce yapılmış siparişlerin coinleri de bir kerelik aktarılır.
-     */
     @Transactional
     public Wallet getOrCreateWallet(Long userId) {
         return walletRepository.findByUserId(userId).orElseGet(() -> {

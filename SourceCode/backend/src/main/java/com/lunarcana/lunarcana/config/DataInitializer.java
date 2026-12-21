@@ -31,7 +31,6 @@ public class DataInitializer implements CommandLineRunner {
         seedProducts();
     }
 
-    // Kayıt formundan admin olunamaz; ilk admin hesabı burada oluşturulur
     private void seedAdmin() {
         if (userRepository.existsByEmail("admin@lunarcana.com")) {
             return;
@@ -46,7 +45,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private void seedProducts() {
         if (productRepository.count() > 0) {
-            return; // zaten veri varsa tekrar ekleme
+            return;
         }
         productRepository.save(pack("Moon Dust", "A small pouch of lunar dust.", "49", 50));
         productRepository.save(pack("Crescent", "The light of a rising crescent.", "99", 120));

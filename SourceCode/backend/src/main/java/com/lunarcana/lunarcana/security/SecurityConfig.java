@@ -22,7 +22,6 @@ public class SecurityConfig {
         this.jwtService = jwtService;
     }
 
-    // Şifreler veritabanına düz metin değil, BCrypt özeti (hash) olarak kaydedilir
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -39,29 +38,21 @@ public class SecurityConfig {
                 return config;
             }))
             .csrf(csrf -> csrf.disable())
-            // Sunucu oturum tutmaz; her istek kendi token'ını getirir
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Herkese açık
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/", "/error", "/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
-                // Ürüne soru sormak için giriş yeterli (admin kuralından ÖNCE yazılmalı,
-                // çünkü Spring kuralları yukarıdan aşağı okur ve ilk eşleşeni uygular)
                 .requestMatchers(HttpMethod.POST, "/api/products/*/questions").authenticated()
-                // Sadece admin
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
-                // Geri kalan her şey için giriş yapmış olmak yeterli
                 .anyRequest().authenticated()
             )
             .exceptionHandling(e -> e
-                // Token yok / geçersiz -> 401
                 .authenticationEntryPoint((request, response, ex) ->
                         writeError(response, 401, "Please log in to continue."))
-                // Giriş var ama yetki yok (örn. USER admin sayfasına girmeye çalışıyor) -> 403
                 .accessDeniedHandler((request, response, ex) ->
                         writeError(response, 403, "Only admins can do this."))
             )

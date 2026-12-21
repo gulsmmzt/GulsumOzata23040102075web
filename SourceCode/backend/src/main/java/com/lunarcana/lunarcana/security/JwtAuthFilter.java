@@ -12,13 +12,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Her istekte bir kez çalışır.
- * "Authorization: Bearer <token>" başlığı varsa token'ı doğrular ve
- * kullanıcıyı Spring Security'ye "giriş yapmış" olarak tanıtır.
- * Rol, "ROLE_ADMIN" / "ROLE_USER" yetkisine çevrilir; SecurityConfig'teki
- * hasRole("ADMIN") kuralları bu yetkiye bakar.
- */
 public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;

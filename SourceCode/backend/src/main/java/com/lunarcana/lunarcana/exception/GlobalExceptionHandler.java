@@ -1,4 +1,3 @@
-
 package com.lunarcana.lunarcana.exception;
 
 import org.slf4j.Logger;
@@ -16,9 +15,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Beklenmeyen hataların ayrıntısı terminale yazılsın (kullanıcıya sadece genel mesaj gider)
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleResourceNotFound(
