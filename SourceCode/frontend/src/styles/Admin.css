@@ -1,0 +1,57 @@
+/* Admin sayfası: arka plan animasyonunun üstünde görünmesi için z-index veriyoruz */
+.admin-page {
+  min-height: 100vh;
+  padding: 115px 6% 95px;
+  position: relative;
+  z-index: 2;
+  color: #f6efff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.admin-header {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.admin-kicker {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #e6be6a;
+  margin-bottom: 10px;
+}
+
+.admin-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 8px;
+}
+
+.admin-subtitle {
+  font-size: 1.1rem;
+  color: #dfd2f5;
+  margin: 0;
+}
+
+.admin-panel {
+  max-width: 980px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, rgba(34, 16, 64, 0.92), rgba(16, 8, 34, 0.96)) !important;
+  border: 1px solid rgba(230, 190, 106, 0.34);
+  border-radius: 18px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(20, 10, 40, 0.6) !important;
+}

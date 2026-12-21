@@ -1,0 +1,54 @@
+.lunarcana-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.lunarcana-logo--lg .lunarcana-logo__svg {
+  width: clamp(160px, 18vw, 230px);
+  height: auto;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+}
+
+.lunarcana-logo--sm .lunarcana-logo__svg {
+  width: 34px;
+  height: 34px;
+}
+
+.lunarcana-logo__halo {
+  transform-origin: 110px 110px;
+  animation: logoHaloSpin 65s linear infinite;
+}
+
+.lunarcana-logo__star {
+  transform-origin: 166px 84px;
+  animation: logoStarTwinkle 4.5s ease-in-out infinite;
+}
+
+@keyframes logoHaloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoStarTwinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lunarcana-logo__halo,
+  .lunarcana-logo__star {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+.prepare-page {
+  min-height: 100vh;
+  padding: 112px 6% 95px;
+  color: #f6efff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  z-index: 2;
+}
+
+.prepare-header {
+  max-width: 780px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.prepare-kicker {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #e6be6a;
+  margin-bottom: 10px;
+}
+
+.prepare-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 10px;
+}
+
+.prepare-subtitle {
+  font-size: 1.18rem;
+  color: #dfd2f5;
+  margin: 0;
+}
+
+.prepare-instructions-card {
+  max-width: 980px;
+  margin: 0 auto 26px;
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.9), rgba(16, 8, 34, 0.95));
+  border: 1px solid rgba(230, 190, 106, 0.42);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+.instructions-badge {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #f6d88c;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(230, 190, 106, 0.14);
+  border: 1px solid rgba(230, 190, 106, 0.34);
+  margin-bottom: 10px;
+}
+
+.prepare-instructions-card h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff5dc;
+  margin: 0 0 16px;
+}
+
+.instructions-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.step-pill {
+  background: rgba(18, 8, 36, 0.78);
+  border: 1px solid rgba(230, 190, 106, 0.24);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-pill span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  color: #e6be6a;
+  font-weight: 700;
+}
+
+.step-pill p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #e6dcf7;
+  line-height: 1.45;
+}
+
+.prepare-form-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, rgba(33, 15, 62, 0.92), rgba(15, 7, 31, 0.96));
+  border: 1px solid rgba(230, 190, 106, 0.42);
+  border-radius: 20px;
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.54);
+}
+
+.form-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.block-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: #e6be6a;
+}
+
+.prepare-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prepare-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prep-field span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #e5dbf6;
+}
+
+.prep-field input,
+.prep-field select,
+.prep-field textarea {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 190, 106, 0.36);
+  background: rgba(14, 7, 29, 0.88);
+  color: #fff6df;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.08rem;
+  outline: none;
+}
+
+.prep-field input:focus,
+.prep-field select:focus,
+.prep-field textarea:focus {
+  border-color: #e6be6a;
+}
+
+.topics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.topic-choice-btn {
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 190, 106, 0.34);
+  background: rgba(18, 8, 36, 0.8);
+  color: #e6dcf7;
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.topic-choice-btn:hover,
+.topic-choice-btn.active {
+  transform: translateY(-2px);
+  border-color: #e6be6a;
+  background: rgba(230, 190, 106, 0.2);
+  color: #fff5dc;
+}
+
+.topic-icon {
+  color: #e6be6a;
+  font-size: 1.05rem;
+}
+
+.prepare-error-box {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(168, 36, 68, 0.22);
+  border: 1px solid rgba(255, 118, 148, 0.6);
+  color: #ffd0da;
+  font-size: 1rem;
+}
+
+.prepare-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(230, 190, 106, 0.2);
+}
+
+.prep-back-btn {
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 190, 106, 0.4);
+  background: transparent;
+  color: #e5dbf6;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.prep-enter-btn {
+  padding: 12px 34px;
+  border-radius: 10px;
+  border: none;
+  background: #e2b857;
+  color: #190d2e;
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(226, 184, 87, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.prep-enter-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 820px) {
+  .instructions-steps,
+  .prepare-grid-two,
+  .prepare-grid-three,
+  .topics-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* KVKK açık rıza kutusu */
+.prepare-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #dfd2f5;
+}
+
+.prepare-consent input {
+  margin-top: 4px;
+  accent-color: #e2b857;
+}
+
+.prepare-consent a {
+  color: #e6be6a;
+}

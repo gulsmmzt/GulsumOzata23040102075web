@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+.history-page {
+  min-height: 100vh;
+  padding: 115px 6% 95px;
+  color: #f6efff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  z-index: 2;
+}
+
+.history-page-header {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.history-page-kicker {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #e6be6a;
+  margin-bottom: 10px;
+}
+
+.history-page-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 10px;
+}
+
+.history-page-subtitle {
+  font-size: 1.18rem;
+  color: #dfd2f5;
+  margin: 0;
+}
+
+.history-toolbar {
+  max-width: 1060px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.history-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(21, 9, 43, 0.88);
+  border: 1px solid rgba(230, 190, 106, 0.32);
+}
+
+.history-tab-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #dfd2f5;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.history-tab-btn.active {
+  background: #e2b857;
+  color: #190d2e;
+  font-weight: 700;
+}
+
+.history-empty-card {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(34, 16, 64, 0.88), rgba(16, 8, 34, 0.94));
+  border: 1px solid rgba(230, 190, 106, 0.36);
+  border-radius: 18px;
+  padding: 36px 28px;
+}
+
+.history-empty-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff5dc;
+  margin: 0 0 8px;
+}
+
+.history-empty-card p {
+  font-size: 1.12rem;
+  color: #dfd2f5;
+  margin: 0;
+}
+
+.history-entries-grid {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.history-entry-card {
+  background: linear-gradient(160deg, rgba(34, 16, 64, 0.88), rgba(16, 8, 34, 0.94));
+  border: 1px solid rgba(230, 190, 106, 0.34);
+  border-radius: 18px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.history-entry-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(230, 190, 106, 0.72);
+}
+
+.history-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-entry-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #e6be6a;
+}
+
+.history-coin-pill {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.history-coin-pill.credit {
+  color: #f6d88c;
+  background: rgba(230, 190, 106, 0.14);
+  border: 1px solid rgba(230, 190, 106, 0.34);
+}
+
+.history-coin-pill.debit {
+  color: #f2a7be;
+  background: rgba(242, 167, 190, 0.14);
+  border: 1px solid rgba(242, 167, 190, 0.34);
+}
+
+.history-entry-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: #fff5dc;
+  margin: 2px 0 0;
+}
+
+.history-entry-date {
+  font-size: 1rem;
+  color: #cbbbe8;
+}
+
+.history-entry-cards {
+  font-size: 1.08rem;
+  color: #e6dcf7;
+  margin: 2px 0;
+}
+
+.history-entry-amount {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  color: #f4d484;
+  margin-top: 2px;
+}
+
+.view-reading-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 190, 106, 0.55);
+  background: rgba(230, 190, 106, 0.12);
+  color: #ffeab3;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.view-reading-btn:hover {
+  background: #e2b857;
+  color: #190d2e;
+}
+
+.reading-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 4, 18, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reading-modal-box {
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(165deg, rgba(35, 16, 66, 0.97), rgba(14, 6, 29, 0.99));
+  border: 1px solid rgba(230, 190, 106, 0.58);
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.reading-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reading-modal-header h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff5dc;
+  margin: 4px 0 0;
+}
+
+.reading-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 190, 106, 0.4);
+  background: rgba(230, 190, 106, 0.1);
+  color: #ffeab3;
+  cursor: pointer;
+}
+
+.reading-modal-date {
+  font-size: 0.98rem;
+  color: #cbbbe8;
+  margin-top: 6px;
+}
+
+.reading-modal-cards {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.reading-card-chip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(24, 11, 46, 0.85);
+  border: 1px solid rgba(230, 190, 106, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.reading-card-chip span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  color: #e6be6a;
+}
+
+.reading-card-chip strong {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  color: #fff5dc;
+}
+
+.reading-modal-note {
+  margin: 18px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e5dbf6;
+}
+
+@media (max-width: 820px) {
+  .history-entries-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Sipariş içeriği (backend'den gelen ürün satırları) */
+.history-order-items {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 6px;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.history-order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(230, 190, 106, 0.2);
+}
+
+/* Okuma penceresi: uzun yorumlar için kaydırılabilir */
+.reading-modal-box {
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.reading-modal-question {
+  margin: 14px 0 0;
+  font-style: italic;
+  color: #dfd2f5;
+}
+
+.reading-modal-note p {
+  margin: 0 0 12px;
+}

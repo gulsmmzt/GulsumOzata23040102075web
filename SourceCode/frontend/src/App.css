@@ -1,0 +1,240 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  background: #080616;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.landing-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #302052 0%, transparent 48%),
+    radial-gradient(ellipse at 15% 15%, #171333 0%, transparent 45%),
+    linear-gradient(135deg, #080616, #100b25 55%, #080616);
+  color: #f5e9c9;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.star-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #f4d78d;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #e8c46b;
+  animation: twinkle infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.cosmic-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  background: #7544a5;
+  filter: blur(180px);
+  opacity: 0.12;
+  border-radius: 50%;
+}
+
+.moon-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: #d7b66e;
+  filter: blur(150px);
+  opacity: 0.10;
+  top: 12%;
+  right: 12%;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  animation: appear 1.8s ease forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-container {
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.main-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(221, 180, 91, 0.22));
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.brand-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(32px, 6vw, 55px);
+  font-weight: 500;
+  letter-spacing: 12px;
+  color: #e3c27b;
+  margin-top: 12px;
+  text-shadow: 0 0 25px rgba(224, 187, 107, 0.3);
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #d9b76d;
+  margin: 22px 0;
+}
+
+.gold-divider span {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c8a45d);
+}
+
+.gold-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.brand-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 4px;
+  color: #d6c6a4;
+}
+
+.welcome-text {
+  font-size: 19px;
+  color: #b8a9ce;
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+
+.enter-button {
+  margin-top: 38px;
+  padding: 16px 38px;
+  border: 1px solid #c5a45d;
+  background: rgba(28, 19, 48, 0.7);
+  color: #e8cb8c;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.enter-button:hover {
+  background: #c5a45d;
+  color: #100b20;
+  box-shadow: 0 0 30px rgba(197, 164, 93, 0.35);
+  transform: translateY(-3px);
+}
+
+.button-star {
+  font-size: 19px;
+}
+
+.bottom-note {
+  margin-top: 55px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #8c78a8;
+}
+
+.corner-decoration {
+  position: absolute;
+  color: #b99857;
+  opacity: 0.6;
+  font-size: 30px;
+}
+
+.top-left {
+  top: 35px;
+  left: 40px;
+}
+
+.top-right {
+  top: 35px;
+  right: 40px;
+}
+
+.bottom-left {
+  bottom: 35px;
+  left: 40px;
+}
+
+.bottom-right {
+  bottom: 35px;
+  right: 40px;
+}

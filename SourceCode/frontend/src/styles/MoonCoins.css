@@ -1,0 +1,478 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+.moon-coins-page {
+  min-height: 100vh;
+  padding: 115px 6% 95px;
+  color: #f6efff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  z-index: 2;
+}
+
+.floating-cart-btn {
+  position: fixed;
+  top: 92px;
+  right: 34px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 190, 106, 0.55);
+  background: rgba(24, 11, 46, 0.92);
+  color: #ffeab3;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.floating-cart-btn:hover {
+  transform: translateY(-2px);
+  border-color: #e6be6a;
+  background: rgba(38, 17, 72, 0.96);
+}
+
+.cart-svg-icon {
+  width: 18px;
+  height: 18px;
+  color: #e6be6a;
+}
+
+.cart-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e2b857;
+  color: #190d2e;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-toast {
+  position: fixed;
+  top: 146px;
+  right: 34px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(31, 14, 58, 0.95);
+  border: 1px solid rgba(230, 190, 106, 0.6);
+  color: #ffeab3;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.moon-coins-header {
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.moon-coins-kicker {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #e6be6a;
+  margin-bottom: 10px;
+}
+
+.moon-coins-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 10px;
+}
+
+.moon-coins-subtitle {
+  font-size: 1.18rem;
+  color: #dfd2f5;
+  margin: 0;
+}
+
+.coin-packages-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.coin-package-card {
+  background: linear-gradient(160deg, rgba(33, 16, 62, 0.88), rgba(16, 8, 33, 0.94));
+  border: 1px solid rgba(230, 190, 106, 0.32);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.coin-package-card:hover,
+.coin-package-card.selected {
+  transform: translateY(-4px);
+  border-color: rgba(230, 190, 106, 0.85);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 24px rgba(230, 190, 106, 0.22);
+}
+
+.package-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff5dc;
+  margin: 0;
+}
+
+.package-coins {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  color: #e8dbfa;
+}
+
+.package-price {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff6df;
+  margin: 4px 0;
+}
+
+.package-purchase-btn {
+  margin-top: 6px;
+  padding: 9px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 190, 106, 0.65);
+  background: rgba(230, 190, 106, 0.14);
+  color: #ffeab3;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.coin-package-card.selected .package-purchase-btn {
+  background: #e2b857;
+  color: #190d2e;
+  font-weight: 600;
+}
+
+.package-purchase-btn:hover {
+  background: #e2b857;
+  color: #190d2e;
+}
+
+.cart-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 4, 18, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cart-modal-window {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(165deg, rgba(35, 16, 66, 0.97), rgba(14, 6, 29, 0.99));
+  border: 1px solid rgba(230, 190, 106, 0.58);
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.cart-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(230, 190, 106, 0.22);
+}
+
+.checkout-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #e6be6a;
+  margin-bottom: 4px;
+}
+
+.cart-modal-header h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff5dc;
+  margin: 0;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 190, 106, 0.4);
+  background: rgba(230, 190, 106, 0.1);
+  color: #ffeab3;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.empty-cart-box {
+  text-align: center;
+  padding: 24px 10px;
+}
+
+.empty-cart-box p {
+  font-size: 1.15rem;
+  color: #dfd2f5;
+  margin: 0 0 18px;
+}
+
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(18, 8, 36, 0.78);
+  border: 1px solid rgba(230, 190, 106, 0.24);
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cart-item-info strong {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: #fff5dc;
+}
+
+.cart-item-info span {
+  font-size: 0.95rem;
+  color: #d6c8ef;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 190, 106, 0.45);
+  background: rgba(230, 190, 106, 0.12);
+  color: #ffeab3;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.qty-value {
+  font-family: 'Cinzel', serif;
+  min-width: 18px;
+  text-align: center;
+  color: #fff6df;
+}
+
+.cart-item-price {
+  font-family: 'Cinzel', serif;
+  min-width: 68px;
+  text-align: right;
+  color: #f6d88c;
+  font-weight: 600;
+}
+
+.cart-summary-bar {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(230, 190, 106, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-coins {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  color: #e5dbf6;
+}
+
+.checkout-total {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f6d88c;
+}
+
+.checkout-form {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(230, 190, 106, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkout-field span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #e5dbf6;
+}
+
+.checkout-field input {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 190, 106, 0.35);
+  background: rgba(14, 7, 29, 0.85);
+  color: #fff6df;
+  font-size: 1rem;
+  outline: none;
+}
+
+.checkout-field input:focus {
+  border-color: #e6be6a;
+}
+
+.checkout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.checkout-secondary-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 190, 106, 0.4);
+  background: transparent;
+  color: #e5dbf6;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.checkout-submit-btn {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: #e2b857;
+  color: #190d2e;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-success-box {
+  background: rgba(25, 13, 49, 0.75);
+  border: 1px solid rgba(230, 190, 106, 0.35);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.payment-success-box p {
+  font-size: 1.12rem;
+  color: #f6efff;
+  margin: 0 0 16px;
+}
+
+@media (max-width: 1020px) {
+  .coin-packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .coin-packages-grid,
+  .checkout-row {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-cart-btn {
+    right: 18px;
+    top: 84px;
+  }
+}
+.checkout-error-box {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(168, 36, 68, 0.22);
+  border: 1px solid rgba(255, 118, 148, 0.6);
+  color: #ffd0da;
+  font-size: 0.98rem;
+}
+/* Stok bilgisi (backend'den gelen stock alanı) */
+.package-stock {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin: 4px 0 10px;
+  letter-spacing: 0.04em;
+}
+
+.package-purchase-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Soru-cevap butonu */
+.package-questions-btn {
+  background: none;
+  border: none;
+  color: #dfd2f5;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.package-questions-btn:hover {
+  color: #e6be6a;
+  opacity: 1;
+}

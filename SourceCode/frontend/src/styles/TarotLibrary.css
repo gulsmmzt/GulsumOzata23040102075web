@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+.library-container {
+  min-height: 100vh;
+  padding: 110px 6% 90px;
+  color: #f5efff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  z-index: 2;
+}
+
+.history-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.section-subtitle {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #e5be6b;
+  margin-bottom: 10px;
+}
+
+.library-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 20px;
+  letter-spacing: 0.04em;
+}
+
+.history-text {
+  font-size: 1.18rem;
+  line-height: 1.75;
+  color: #e6dcf7;
+  margin-bottom: 16px;
+}
+
+.history-quote {
+  margin-top: 24px;
+  padding: 16px 22px;
+  border-left: 2px solid #e5be6b;
+  background: rgba(24, 12, 46, 0.65);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #f7e3a8;
+}
+
+.fool-card-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.card-frame {
+  width: 100%;
+  max-width: 310px;
+  background: rgba(20, 10, 38, 0.82);
+  border: 1px solid rgba(229, 190, 107, 0.45);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 28px rgba(155, 92, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 36px rgba(229, 190, 107, 0.28);
+}
+
+.fool-card-img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.card-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #f3d68a;
+}
+
+.divider-stars {
+  text-align: center;
+  margin: 68px auto;
+  font-size: 1.15rem;
+  letter-spacing: 0.7em;
+  color: rgba(229, 190, 107, 0.7);
+}
+
+.arcana-section,
+.daily-insights-section {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-main-title {
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 600;
+  color: #fff6df;
+  margin: 0 0 10px;
+  letter-spacing: 0.05em;
+}
+
+.section-desc {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #d6c8ef;
+  margin: 0 0 38px;
+}
+
+.arcana-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.arcana-card {
+  background: linear-gradient(160deg, rgba(33, 16, 62, 0.88), rgba(16, 8, 33, 0.94));
+  border: 1px solid rgba(229, 190, 107, 0.35);
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.arcana-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 190, 107, 0.75);
+}
+
+.arcana-badge {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: #f7e3a8;
+  background: rgba(229, 190, 107, 0.14);
+  border: 1px solid rgba(229, 190, 107, 0.35);
+}
+
+.arcana-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.45rem;
+  margin: 0;
+  color: #fff4d6;
+}
+
+.arcana-info {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: #e4d9f5;
+  margin: 0;
+}
+
+.explore-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 107, 0.65);
+  background: rgba(229, 190, 107, 0.12);
+  color: #ffeab3;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.explore-btn:hover {
+  background: rgba(229, 190, 107, 0.26);
+  transform: translateY(-2px);
+}
+
+.insights-grid {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.insight-card {
+  background: rgba(24, 12, 46, 0.82);
+  border: 1px solid rgba(229, 190, 107, 0.3);
+  border-radius: 18px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 190, 107, 0.65);
+}
+
+.insight-card.highlight {
+  background: linear-gradient(165deg, rgba(48, 22, 86, 0.9), rgba(20, 10, 40, 0.94));
+  border-color: rgba(229, 190, 107, 0.55);
+}
+
+.insight-icon {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.insight-card h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.22rem;
+  margin: 0 0 10px;
+  color: #fff5dc;
+}
+
+.insight-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: #f5d68a;
+  background: rgba(229, 190, 107, 0.14);
+  border: 1px solid rgba(229, 190, 107, 0.3);
+}
+
+.insight-desc {
+  font-size: 1.1rem;
+  line-height: 1.68;
+  color: #e5dbf6;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .history-section {
+    grid-template-columns: 1fr;
+  }
+
+  .arcana-grid,
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,45 @@
+package com.lunarcana.lunarcana.dto;
+
+/**
+ * Giriş / kayıt sonrası frontend'e dönen cevap.
+ * Şifre ASLA bu cevapta yer almaz.
+ */
+public class AuthResponseDTO {
+
+    private String token;
+    private Long id;
+    private String username;
+    private String email;
+    private String role;
+
+    public AuthResponseDTO() {
+    }
+
+    public AuthResponseDTO(String token, Long id, String username, String email, String role) {
+        this.token = token;
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.role = role;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getRole() {
+        return role;
+    }
+}
